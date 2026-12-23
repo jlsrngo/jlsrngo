@@ -2,8 +2,13 @@ name: Update Profile SVGs
 
 on:
   schedule:
-    # Daily at 00:15 UTC (07:15 WIB)
-    - cron: "15 0 * * *"
+    # Every hour at :15 UTC
+    - cron: "15 * * * *"
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "assets/*.svg"
   workflow_dispatch:
 
 permissions:
