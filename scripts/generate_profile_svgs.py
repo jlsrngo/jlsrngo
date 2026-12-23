@@ -7,6 +7,7 @@ or read a local JSON snapshot passed via --input <file.json>.
 """
 
 import argparse
+import base64
 import datetime
 import json
 import os
@@ -88,6 +89,7 @@ GRAPHQL_QUERY = """
 query($login: String!) {
   user(login: $login) {
     login
+    avatarUrl(size: 256)
     repositories(privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false, first: 100) {
       totalCount
       nodes {
@@ -191,6 +193,8 @@ def normalize_stats(raw: dict) -> dict:
 
     return {
         "username": user.get("login", USERNAME),
+        "avatar_url": user.get("avatarUrl", ""),
+        "avatar_data_uri": "",
         "public_repos": int(repos.get("totalCount", 0)),
         "total_contributions": total_contribs,
         "total_commits": total_commits,
@@ -301,18 +305,20 @@ def make_hero(mode: str, t: dict, stats: dict) -> str:
     <path d="{LOGO_PATH}" fill="{t['ink_strong']}" fill-rule="evenodd"/>
   </g>
 
-  <!-- Left Brand Emblem Cell -->
-  <rect x="34" y="66" width="68" height="68" fill="{t['bg_raised']}" stroke="{t['line']}" stroke-width="1"/>
+  <!-- Left Profile Photo Cell -->
+  {f'''<rect x="34" y="64" width="76" height="76" fill="{t['bg_raised']}" stroke="{t['line_strong']}" stroke-width="1"/>
+  <image href="{stats['avatar_data_uri']}" x="35" y="65" width="74" height="74" preserveAspectRatio="xMidYMid slice"/>
+  <text x="72" y="156" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" letter-spacing="0.8" fill="{t['faint']}">FIG.01 / AVATAR</text>''' if stats.get('avatar_data_uri') else f'''<rect x="34" y="66" width="68" height="68" fill="{t['bg_raised']}" stroke="{t['line']}" stroke-width="1"/>
   <g transform="translate(46, 78) scale(0.073)">
     <path d="{LOGO_PATH}" fill="{t['ink_strong']}" fill-rule="evenodd"/>
   </g>
-  <text x="68" y="150" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" letter-spacing="0.8" fill="{t['faint']}">FIG.01 / MARK</text>
+  <text x="68" y="150" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" letter-spacing="0.8" fill="{t['faint']}">FIG.01 / MARK</text>'''}
 
   <!-- Editorial Title Block -->
-  <text x="128" y="84" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="2" fill="{t['muted']}">FULL STACK &amp; SYSTEMS DEVELOPER</text>
-  <text x="126" y="142" font-family="{FONT_SERIF}" font-size="60" font-weight="400" letter-spacing="-0.5" fill="{t['ink_strong']}">Julio Siringoringo</text>
-  <text x="128" y="176" font-family="{FONT_SANS}" font-size="13.5" fill="{t['muted']}">Building local-first AI workstations, pure-Rust desktop engines,</text>
-  <text x="128" y="196" font-family="{FONT_SANS}" font-size="13.5" fill="{t['muted']}">and Swiss Brutalist full-stack web architecture.</text>
+  <text x="134" y="84" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="2" fill="{t['muted']}">FULL STACK &amp; SYSTEMS DEVELOPER</text>
+  <text x="132" y="142" font-family="{FONT_SERIF}" font-size="60" font-weight="400" letter-spacing="-0.5" fill="{t['ink_strong']}">Julio Siringoringo</text>
+  <text x="134" y="176" font-family="{FONT_SANS}" font-size="13.5" fill="{t['muted']}">Likes building things that run fast and stay local — from AI desktop</text>
+  <text x="134" y="196" font-family="{FONT_SANS}" font-size="13.5" fill="{t['muted']}">apps and Rust tools to clean, no-nonsense web apps.</text>
 
   <!-- Spec Tags Strip -->
   <g transform="translate(34, 224)">
@@ -602,9 +608,36 @@ def make_footer(mode: str, t: dict, stats: dict) -> str:
 </svg>"""
 
 
+def load_avatar_data_uri(avatar_path: str | None, avatar_url: str) -> str:
+    raw_bytes = None
+    mime = "image/jpeg"
+    if avatar_path and os.path.exists(avatar_path):
+        with open(avatar_path, "rb") as f:
+            raw_bytes = f.read()
+        if raw_bytes.startswith(b"\x89PNG"):
+            mime = "image/png"
+    elif avatar_url:
+        try:
+            req = urllib.request.Request(avatar_url, headers={"User-Agent": "jlsrngo-profile-svg-generator"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                raw_bytes = resp.read()
+                ct = resp.headers.get("Content-Type", "")
+                if "png" in ct or raw_bytes.startswith(b"\x89PNG"):
+                    mime = "image/png"
+                elif "webp" in ct:
+                    mime = "image/webp"
+        except Exception as exc:
+            print(f"Warning: could not fetch avatar ({exc}); falling back to logo mark.", file=sys.stderr)
+    if not raw_bytes:
+        return ""
+    b64 = base64.b64encode(raw_bytes).decode("ascii")
+    return f"data:{mime};base64,{b64}"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", help="Optional path to pre-fetched GraphQL JSON")
+    parser.add_argument("--avatar", help="Optional local path to avatar image")
     args = parser.parse_args()
 
     if args.input:
@@ -614,6 +647,7 @@ def main() -> int:
         raw = fetch_live_data(USERNAME)
 
     stats = normalize_stats(raw)
+    stats["avatar_data_uri"] = load_avatar_data_uri(args.avatar, stats.get("avatar_url", ""))
     os.makedirs(OUT_DIR, exist_ok=True)
 
     for mode, theme in THEMES.items():
