@@ -17,6 +17,11 @@ import urllib.request
 from xml.sax.saxutils import escape as xml_escape
 
 USERNAME = os.environ.get("GITHUB_PROFILE_USER", "jlsrngo")
+NEXT_API_URL = os.environ.get(
+    "NEXT_CONTRIBUTIONS_API",
+    "https://portofolio-nextjs-neon.vercel.app/api/github/contributions",
+)
+AVATAR_FALLBACK_URL = f"https://github.com/{USERNAME}.png?size=256"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 OUT_DIR = os.path.join(REPO_ROOT, "assets")
@@ -143,7 +148,105 @@ def fetch_live_data(username: str) -> dict:
     return data
 
 
+LEVEL_INT_TO_NAME = {
+    0: "NONE",
+    1: "FIRST_QUARTILE",
+    2: "SECOND_QUARTILE",
+    3: "THIRD_QUARTILE",
+    4: "FOURTH_QUARTILE",
+}
+
+
+def fetch_from_next_api(url: str) -> dict:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "jlsrngo-profile-svg-generator",
+            "Accept": "application/json",
+        },
+        method="GET",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def compute_streaks(days: list[dict]) -> tuple[int, int]:
+    longest_streak = 0
+    run = 0
+    for d in days:
+        if d.get("contributionCount", 0) > 0:
+            run += 1
+            if run > longest_streak:
+                longest_streak = run
+        else:
+            run = 0
+
+    current_streak = 0
+    for d in reversed(days):
+        if d.get("contributionCount", 0) > 0:
+            current_streak += 1
+        elif current_streak == 0 and days and d is days[-1]:
+            continue
+        else:
+            break
+    return current_streak, longest_streak
+
+
+def normalize_next_stats(data: dict) -> dict:
+    raw_weeks = data.get("weeks", [])
+    weeks = []
+    for week in raw_weeks:
+        if isinstance(week, dict):
+            days_in = week.get("contributionDays", [])
+        else:
+            days_in = week
+        norm_days = []
+        for d in days_in:
+            if "contributionLevel" in d:
+                lvl = d["contributionLevel"]
+            else:
+                lvl = LEVEL_INT_TO_NAME.get(int(d.get("level", 0)), "NONE")
+            norm_days.append(
+                {
+                    "date": d.get("date", ""),
+                    "contributionCount": int(d.get("contributionCount", d.get("count", 0))),
+                    "contributionLevel": lvl,
+                }
+            )
+        weeks.append({"contributionDays": norm_days})
+
+    all_days = [d for w in weeks for d in w["contributionDays"]]
+    current_streak, longest_streak = compute_streaks(all_days)
+
+    langs_raw = [(item["name"], int(item["count"])) for item in data.get("top_languages", []) if item.get("name")]
+    langs_raw.sort(key=lambda kv: (-kv[1], kv[0]))
+    if len(langs_raw) > 5:
+        display_langs = langs_raw[:5] + [("Other", sum(v for _, v in langs_raw[5:]))]
+    else:
+        display_langs = langs_raw
+
+    return {
+        "username": data.get("username", USERNAME),
+        "avatar_url": AVATAR_FALLBACK_URL,
+        "avatar_data_uri": "",
+        "public_repos": int(data.get("total_repos", 0)),
+        "total_contributions": int(data.get("total_contributions", 0)),
+        "total_commits": int(data.get("total_commits", 0)),
+        "prs": int(data.get("total_prs", 0)),
+        "issues": int(data.get("total_issues", 0)),
+        "longest_streak": longest_streak,
+        "current_streak": current_streak,
+        "langs": display_langs,
+        "total_tagged_repos": sum(v for _, v in langs_raw),
+        "weeks": weeks,
+        "source_label": "SOURCE: PORTFOLIO API · AUTO-SYNC",
+        "updated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
+    }
+
+
 def normalize_stats(raw: dict) -> dict:
+    if "data" not in raw and "total_contributions" in raw:
+        return normalize_next_stats(raw)
     user = raw["data"]["user"]
     cc = user["contributionsCollection"]
     cal = cc["contributionCalendar"]
@@ -445,7 +548,7 @@ def make_metrics(mode: str, t: dict, stats: dict) -> str:
     stat_cards = [
         ("01 // CONTRIBUTIONS", f"{stats['total_contributions']:,}", "LAST 12 MONTHS · LIVE"),
         ("02 // COMMITS", f"{stats['total_commits']:,}", "SOURCE CONTROL LOGS"),
-        ("03 // PULL REQUESTS", f"{stats['prs']:,}", f"{stats['public_repos']} PUBLIC REPOSITORIES"),
+        ("03 // PULL REQUESTS", f"{stats['prs']:,}", f"{stats['public_repos']} REPOSITORIES"),
         ("04 // PRIMARY STACK", "RS / TS", "SYSTEMS &amp; WEB CORE"),
     ]
 
@@ -506,7 +609,7 @@ def make_metrics(mode: str, t: dict, stats: dict) -> str:
   <rect x="1" y="1" width="{inner_w - 1}" height="29" fill="{t['bg_raised']}"/>
   <line x1="0" y1="30" x2="{inner_w}" y2="30" stroke="{t['line']}" stroke-width="1"/>
   <text x="20" y="19" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="{t['ink_strong']}">SEC.01 // LIVE SYSTEM TELEMETRY</text>
-  <text x="{inner_w - 20}" y="19" text-anchor="end" font-family="{FONT_MONO}" font-size="9" letter-spacing="0.8" fill="{t['faint']}">SOURCE: GITHUB GRAPHQL API · AUTO-SYNC</text>
+  <text x="{inner_w - 20}" y="19" text-anchor="end" font-family="{FONT_MONO}" font-size="9" letter-spacing="0.8" fill="{t['faint']}">{stats.get('source_label', 'SOURCE: GITHUB GRAPHQL API · AUTO-SYNC')}</text>
 
   <!-- Stat Grid -->
   {"".join(cells)}
@@ -822,7 +925,15 @@ def main() -> int:
         with open(args.input, "r", encoding="utf-8") as f:
             raw = json.load(f)
     else:
-        raw = fetch_live_data(USERNAME)
+        raw = None
+        if NEXT_API_URL:
+            try:
+                raw = fetch_from_next_api(NEXT_API_URL)
+                print(f"Fetched live stats from {NEXT_API_URL}")
+            except Exception as exc:
+                print(f"Warning: Next API fetch failed ({exc}); falling back to GitHub GraphQL.", file=sys.stderr)
+        if raw is None:
+            raw = fetch_live_data(USERNAME)
 
     stats = normalize_stats(raw)
     stats["avatar_data_uri"] = load_avatar_data_uri(args.avatar, stats.get("avatar_url", ""))
