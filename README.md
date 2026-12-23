@@ -4,11 +4,6 @@
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
   <img alt="Julio Siringoringo — Full Stack & Systems Developer" src="./assets/hero-light.svg" width="100%" />
 </picture>
-
-<a href="https://jlsrngo.com"><img alt="Website" src="https://img.shields.io/badge/WEB-JLSRNGO.COM-101014?style=flat-square&labelColor=060607" /></a>
-<a href="https://github.com/jlsrngo"><img alt="GitHub" src="https://img.shields.io/badge/GH-@JLSRNGO-101014?style=flat-square&labelColor=060607" /></a>
-<a href="https://linkedin.com/in/jlsrngo"><img alt="LinkedIn" src="https://img.shields.io/badge/IN-JLSRNGO-101014?style=flat-square&labelColor=060607" /></a>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/overview-light.svg" />
