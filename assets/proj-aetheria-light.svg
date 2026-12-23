@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="68" viewBox="0 0 920 68" role="img" aria-label="Aetheria — RUST · TAURI V2 · REACT 19">
+  <rect x="0" y="0" width="920" height="68" fill="#f2f1ee"/>
+  <rect x="0.5" y="0.5" width="919" height="67" fill="none" stroke="#101014" stroke-width="1"/>
+  <line x1="868" y1="0" x2="868" y2="68" stroke="#7d7d82" stroke-width="1"/>
+
+  <!-- Index box -->
+  <rect x="16" y="20" width="28" height="28" fill="#faf9f7" stroke="#7d7d82" stroke-width="1"/>
+  <text x="30" y="38" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#000000">02</text>
+
+  <!-- Name + Desc -->
+  <text x="58" y="30" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="24" fill="#000000">Aetheria</text>
+  <text x="58" y="50" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#5a5a60">Local-first Windows desktop AI 3D animation studio built on a unified 11-unit core engine architecture.</text>
+
+  <!-- Right Stack Tag -->
+  <rect x="646" y="22" width="184" height="24" fill="#faf9f7" stroke="#c8c7c2" stroke-width="1"/>
+  <text x="738" y="37.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="600" letter-spacing="0.6" fill="#101014">RUST · TAURI V2 · REACT 19</text>
+  <text x="852" y="38" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#5a5a60">↗</text>
+
+  <!-- Subtle ruler tick -->
+  <rect x="868" y="1" width="51" height="66" fill="#faf9f7"/>
+  <line x1="898" y1="20" x2="913" y2="20" stroke="#87878d" stroke-width="1"/>
+  <line x1="904" y1="34" x2="913" y2="34" stroke="#000000" stroke-width="1.5"/>
+  <line x1="898" y1="48" x2="913" y2="48" stroke="#87878d" stroke-width="1"/>
+</svg>

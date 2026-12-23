@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="32" viewBox="0 0 920 32" role="img" aria-label="Featured Systems Header">
+  <rect x="0" y="0" width="920" height="32" fill="#faf9f7"/>
+  <rect x="0.5" y="0.5" width="919" height="31" fill="none" stroke="#101014" stroke-width="1"/>
+  <line x1="868" y1="0" x2="868" y2="32" stroke="#7d7d82" stroke-width="1"/>
+
+  <text x="20" y="20" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#000000">SEC.02 // FEATURED SYSTEMS</text>
+  <text x="848" y="20" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" letter-spacing="0.8" fill="#87878d">05 REPOSITORIES  ·  CLICK ROW TO OPEN ↗</text>
+
+  <rect x="872" y="8" width="38" height="16" fill="#f2f1ee" stroke="#101014" stroke-width="1"/>
+  <text x="891" y="19" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="700" fill="#000000">060%</text>
+</svg>

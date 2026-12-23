@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="152" viewBox="0 0 920 152" role="img" aria-label="Overview">
+  <rect x="0" y="0" width="920" height="152" fill="#f2f1ee"/>
+  <rect x="0.5" y="0.5" width="919" height="151" fill="none" stroke="#101014" stroke-width="1"/>
+
+  <rect x="1" y="1" width="867" height="29" fill="#faf9f7"/>
+  <line x1="0" y1="30" x2="868" y2="30" stroke="#7d7d82" stroke-width="1"/>
+  <text x="20" y="19" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#000000">SEC.00 // OVERVIEW</text>
+  <text x="848" y="19" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" letter-spacing="0.8" fill="#87878d">PROFILE SPECIFICATION</text>
+
+  <text x="20" y="48" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#87878d">SUBJECT</text><text x="128" y="48" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#101014">Julio Siringoringo (@jlsrngo)</text><line x1="470" y1="36" x2="470" y2="52" stroke="#c8c7c2" stroke-width="1"/><text x="488" y="48" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#87878d">LOCATION</text><text x="582" y="48" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#101014">Indonesia (UTC+7)</text><line x1="20" y1="56" x2="848" y2="56" stroke="#c8c7c2" stroke-width="1"/><text x="20" y="72" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#87878d">DISCIPLINE</text><text x="128" y="72" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#101014">Full Stack &amp; Systems Engineering</text><line x1="470" y1="60" x2="470" y2="76" stroke="#c8c7c2" stroke-width="1"/><text x="488" y="72" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#87878d">STYLE</text><text x="582" y="72" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#101014">Swiss Brutalist · 0px Radius</text><line x1="20" y1="80" x2="848" y2="80" stroke="#c8c7c2" stroke-width="1"/><text x="20" y="96" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#87878d">FOCUS</text><text x="128" y="96" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#101014">Local-First AI · Pure-Rust Desktop Engines · Modern Web Systems</text>
+
+  <line x1="20" y1="108" x2="848" y2="108" stroke="#7d7d82" stroke-width="1"/>
+  <text x="20" y="131" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5a5a60">I build fast, local-first software — from Rust desktop engines (GPUI, Tauri v2, Axum) to clean Swiss Brutalist web apps (React, Next.js, TypeScript).</text>
+
+  <rect x="868" y="1" width="51" height="150" fill="#faf9f7"/>
+  <line x1="867" y1="1" x2="867" y2="151" stroke="#7d7d82" stroke-width="1"/>
+  <line x1="900" y1="15.0" x2="913" y2="15.0" stroke="#000000" stroke-width="1"/>
+  <text x="896" y="17.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="600" fill="#5a5a60">00</text>
+  <line x1="907" y1="21.1" x2="913" y2="21.1" stroke="#87878d" stroke-width="1"/>
+  <line x1="900" y1="27.2" x2="913" y2="27.2" stroke="#000000" stroke-width="1"/>
+  <line x1="907" y1="33.3" x2="913" y2="33.3" stroke="#87878d" stroke-width="1"/>
+  <line x1="900" y1="39.4" x2="913" y2="39.4" stroke="#000000" stroke-width="1"/>
+  <text x="896" y="41.9" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="600" fill="#5a5a60">20</text>
+  <line x1="907" y1="45.5" x2="913" y2="45.5" stroke="#87878d" stroke-width="1"/>
+  <line x1="900" y1="51.6" x2="913" y2="51.6" stroke="#000000" stroke-width="1"/>
+  <line x1="907" y1="57.7" x2="913" y2="57.7" stroke="#87878d" stroke-width="1"/>
+  <line x1="900" y1="63.8" x2="913" y2="63.8" stroke="#000000" stroke-width="1"/>
+  <text x="896" y="66.3" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="600" fill="#5a5a60">40</text>
+  <line x1="907" y1="69.9" x2="913" y2="69.9" stroke="#87878d" stroke-width="1"/>
+  <line x1="900" y1="76.0" x2="913" y2="76.0" stroke="#000000" stroke-width="1"/>
+  <line x1="907" y1="82.1" x2="913" y2="82.1" stroke="#87878d" stroke-width="1"/>
+  <line x1="900" y1="88.2" x2="913" y2="88.2" stroke="#000000" stroke-width="1"/>
+  <text x="896" y="90.7" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="600" fill="#5a5a60">60</text>
+  <line x1="907" y1="94.3" x2="913" y2="94.3" stroke="#87878d" stroke-width="1"/>
+  <line x1="900" y1="100.4" x2="913" y2="100.4" stroke="#000000" stroke-width="1"/>
+  <line x1="907" y1="106.5" x2="913" y2="106.5" stroke="#87878d" stroke-width="1"/>
+  <line x1="900" y1="112.6" x2="913" y2="112.6" stroke="#000000" stroke-width="1"/>
+  <text x="896" y="115.1" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="600" fill="#5a5a60">80</text>
+  <line x1="907" y1="118.7" x2="913" y2="118.7" stroke="#87878d" stroke-width="1"/>
+  <line x1="900" y1="124.8" x2="913" y2="124.8" stroke="#000000" stroke-width="1"/>
+  <line x1="907" y1="130.9" x2="913" y2="130.9" stroke="#87878d" stroke-width="1"/>
+  <line x1="900" y1="137.0" x2="913" y2="137.0" stroke="#000000" stroke-width="1"/>
+  <text x="896" y="139.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="600" fill="#5a5a60">100</text>
+  <rect x="871" y="41.2" width="38" height="16" fill="#f2f1ee" stroke="#101014" stroke-width="1"/>
+  <text x="890" y="52.2" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="700" fill="#000000">028%</text>
+  <line x1="910" y1="49.2" x2="916" y2="49.2" stroke="#000000" stroke-width="2"/>
+</svg>

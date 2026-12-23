@@ -580,13 +580,191 @@ def make_stack(mode: str, t: dict, _stats: dict) -> str:
 
   <rect x="1" y="1" width="{inner_w - 1}" height="{header_h - 1}" fill="{t['bg_raised']}"/>
   <line x1="0" y1="{header_h}" x2="{inner_w}" y2="{header_h}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="20" y="19" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="{t['ink_strong']}">SEC.02 // TECHNICAL STACK MATRIX</text>
+  <text x="20" y="19" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="{t['ink_strong']}">SEC.03 // TECHNICAL STACK MATRIX</text>
   <text x="{inner_w - 20}" y="19" text-anchor="end" font-family="{FONT_MONO}" font-size="9" letter-spacing="0.8" fill="{t['faint']}">06 DOMAINS  ·  INDEXED</text>
 
   {"".join(cells)}
 
   <rect x="{ruler_x_left}" y="1" width="51" height="{h - 2}" fill="{t['bg_raised']}"/>
-  {ruler_vertical(w - 1, 1, h - 1, t, active_pct=75)}
+  {ruler_vertical(w - 1, 1, h - 1, t, active_pct=78)}
+</svg>"""
+
+
+FEATURED_PROJECTS = [
+    (
+        "proj-arunika",
+        "01",
+        "arunika",
+        "Local-first Document OS &amp; Desktop AI Workstation — Excel, Word, slides, PDF &amp; ledgers.",
+        "RUST · GPUI · TOKIO · AXUM",
+    ),
+    (
+        "proj-aetheria",
+        "02",
+        "Aetheria",
+        "Local-first Windows desktop AI 3D animation studio built on a unified 11-unit core engine architecture.",
+        "RUST · TAURI V2 · REACT 19",
+    ),
+    (
+        "proj-mantarust",
+        "03",
+        "mantarust",
+        "Headless Rust library for fluid simulation — 2D/3D/4D grid solvers, particles, meshes &amp; level sets.",
+        "RUST · PHYSICS · PYTHON BRIDGE",
+    ),
+    (
+        "proj-skills",
+        "04",
+        "Aetheria-skills",
+        "Procedural 100% local animation video studio with 8 built-in skills, cutaway engine &amp; renderer pipeline.",
+        "PYTHON · NUMPY · PILLOW · FFMPEG",
+    ),
+    (
+        "proj-next",
+        "05",
+        "Next",
+        "Personal portfolio &amp; technical showcase built with strict Swiss Brutalist wireframe rules and Rust Axum API.",
+        "TS · REACT · AXUM · POSTGRES",
+    ),
+]
+
+
+def make_overview(mode: str, t: dict, _stats: dict) -> str:
+    w, h = 920, 152
+    ruler_x_left = w - 52
+    inner_w = ruler_x_left
+    rows = [
+        ("SUBJECT", "Julio Siringoringo (@jlsrngo)", "LOCATION", "Indonesia (UTC+7)"),
+        ("DISCIPLINE", "Full Stack &amp; Systems Engineering", "STYLE", "Swiss Brutalist · 0px Radius"),
+        ("FOCUS", "Local-First AI · Pure-Rust Desktop Engines · Modern Web Systems", "", ""),
+    ]
+    row_parts = []
+    for idx, (k1, v1, k2, v2) in enumerate(rows):
+        y = 48 + idx * 24
+        if idx > 0:
+            row_parts.append(f'<line x1="20" y1="{y - 16}" x2="{inner_w - 20}" y2="{y - 16}" stroke="{t["line_soft"]}" stroke-width="1"/>')
+        row_parts.append(
+            f'<text x="20" y="{y}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1" fill="{t["faint"]}">{k1}</text>'
+        )
+        row_parts.append(
+            f'<text x="128" y="{y}" font-family="{FONT_MONO}" font-size="10.5" fill="{t["ink"]}">{v1}</text>'
+        )
+        if k2:
+            row_parts.append(f'<line x1="470" y1="{y - 12}" x2="470" y2="{y + 4}" stroke="{t["line_soft"]}" stroke-width="1"/>')
+            row_parts.append(
+                f'<text x="488" y="{y}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1" fill="{t["faint"]}">{k2}</text>'
+            )
+            row_parts.append(
+                f'<text x="582" y="{y}" font-family="{FONT_MONO}" font-size="10.5" fill="{t["ink"]}">{v2}</text>'
+            )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Overview">
+  <rect x="0" y="0" width="{w}" height="{h}" fill="{t['bg']}"/>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" fill="none" stroke="{t['line_strong']}" stroke-width="1"/>
+
+  <rect x="1" y="1" width="{inner_w - 1}" height="29" fill="{t['bg_raised']}"/>
+  <line x1="0" y1="30" x2="{inner_w}" y2="30" stroke="{t['line']}" stroke-width="1"/>
+  <text x="20" y="19" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="{t['ink_strong']}">SEC.00 // OVERVIEW</text>
+  <text x="{inner_w - 20}" y="19" text-anchor="end" font-family="{FONT_MONO}" font-size="9" letter-spacing="0.8" fill="{t['faint']}">PROFILE SPECIFICATION</text>
+
+  {"".join(row_parts)}
+
+  <line x1="20" y1="108" x2="{inner_w - 20}" y2="108" stroke="{t['line']}" stroke-width="1"/>
+  <text x="20" y="131" font-family="{FONT_SANS}" font-size="12" fill="{t['muted']}">I build fast, local-first software — from Rust desktop engines (GPUI, Tauri v2, Axum) to clean Swiss Brutalist web apps (React, Next.js, TypeScript).</text>
+
+  <rect x="{ruler_x_left}" y="1" width="51" height="{h - 2}" fill="{t['bg_raised']}"/>
+  {ruler_vertical(w - 1, 1, h - 1, t, active_pct=28)}
+</svg>"""
+
+
+def make_projects_header(mode: str, t: dict, _stats: dict) -> str:
+    w, h = 920, 32
+    ruler_x_left = w - 52
+    inner_w = ruler_x_left
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Featured Systems Header">
+  <rect x="0" y="0" width="{w}" height="{h}" fill="{t['bg_raised']}"/>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" fill="none" stroke="{t['line_strong']}" stroke-width="1"/>
+  <line x1="{ruler_x_left}" y1="0" x2="{ruler_x_left}" y2="{h}" stroke="{t['line']}" stroke-width="1"/>
+
+  <text x="20" y="20" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="{t['ink_strong']}">SEC.02 // FEATURED SYSTEMS</text>
+  <text x="{inner_w - 20}" y="20" text-anchor="end" font-family="{FONT_MONO}" font-size="9" letter-spacing="0.8" fill="{t['faint']}">05 REPOSITORIES  ·  CLICK ROW TO OPEN ↗</text>
+
+  <rect x="{ruler_x_left + 4}" y="8" width="38" height="16" fill="{t['bg']}" stroke="{t['line_strong']}" stroke-width="1"/>
+  <text x="{ruler_x_left + 23}" y="19" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" font-weight="700" fill="{t['ink_strong']}">060%</text>
+</svg>"""
+
+
+def make_project_card(mode: str, t: dict, idx: str, name: str, desc: str, stack: str) -> str:
+    w, h = 920, 68
+    ruler_x_left = w - 52
+    inner_w = ruler_x_left
+    # Split description cleanly around ~78 chars if needed
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{name} — {stack}">
+  <rect x="0" y="0" width="{w}" height="{h}" fill="{t['bg']}"/>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" fill="none" stroke="{t['line_strong']}" stroke-width="1"/>
+  <line x1="{ruler_x_left}" y1="0" x2="{ruler_x_left}" y2="{h}" stroke="{t['line']}" stroke-width="1"/>
+
+  <!-- Index box -->
+  <rect x="16" y="20" width="28" height="28" fill="{t['bg_raised']}" stroke="{t['line']}" stroke-width="1"/>
+  <text x="30" y="38" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t['ink_strong']}">{idx}</text>
+
+  <!-- Name + Desc -->
+  <text x="58" y="30" font-family="{FONT_SERIF}" font-size="24" fill="{t['ink_strong']}">{name}</text>
+  <text x="58" y="50" font-family="{FONT_SANS}" font-size="11.2" fill="{t['muted']}">{desc}</text>
+
+  <!-- Right Stack Tag -->
+  <rect x="646" y="22" width="184" height="24" fill="{t['bg_raised']}" stroke="{t['line_soft']}" stroke-width="1"/>
+  <text x="738" y="37.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="600" letter-spacing="0.6" fill="{t['ink']}">{stack}</text>
+  <text x="{inner_w - 16}" y="38" text-anchor="end" font-family="{FONT_MONO}" font-size="12" fill="{t['muted']}">↗</text>
+
+  <!-- Subtle ruler tick -->
+  <rect x="{ruler_x_left}" y="1" width="51" height="{h - 2}" fill="{t['bg_raised']}"/>
+  <line x1="{w - 22}" y1="20" x2="{w - 7}" y2="20" stroke="{t['faint']}" stroke-width="1"/>
+  <line x1="{w - 16}" y1="34" x2="{w - 7}" y2="34" stroke="{t['ink_strong']}" stroke-width="1.5"/>
+  <line x1="{w - 22}" y1="48" x2="{w - 7}" y2="48" stroke="{t['faint']}" stroke-width="1"/>
+</svg>"""
+
+
+def make_principles(mode: str, t: dict, _stats: dict) -> str:
+    w, h = 920, 146
+    ruler_x_left = w - 52
+    inner_w = ruler_x_left
+    col_w = inner_w / 2
+    items = [
+        ("01 // LOCAL-FIRST", "Own the runtime, cut cloud dependency, keep latency near zero."),
+        ("02 // SHARP EDGES", "Explicit contracts, typed APIs, zero unnecessary abstraction."),
+        ("03 // SWISS GRID", "Structure over decoration. Hairline rules, monospace, 0px radius."),
+        ("04 // END-TO-END", "From low-level Rust core engines up to editorial frontend craft."),
+    ]
+    cells = []
+    for idx, (title, desc) in enumerate(items):
+        r, c = divmod(idx, 2)
+        x = c * col_w
+        y = 30 + r * 58
+        if c > 0:
+            cells.append(f'<line x1="{x:.1f}" y1="{y}" x2="{x:.1f}" y2="{y + 58}" stroke="{t["line"]}" stroke-width="1"/>')
+        if r > 0:
+            cells.append(f'<line x1="{x:.1f}" y1="{y}" x2="{x + col_w:.1f}" y2="{y}" stroke="{t["line"]}" stroke-width="1"/>')
+        cells.append(
+            f'<text x="{x + 20:.1f}" y="{y + 24}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="{t["ink_strong"]}">{title}</text>'
+        )
+        cells.append(
+            f'<text x="{x + 20:.1f}" y="{y + 42}" font-family="{FONT_SANS}" font-size="11.5" fill="{t["muted"]}">{desc}</text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Architecture Principles">
+  <rect x="0" y="0" width="{w}" height="{h}" fill="{t['bg']}"/>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" fill="none" stroke="{t['line_strong']}" stroke-width="1"/>
+
+  <rect x="1" y="1" width="{inner_w - 1}" height="29" fill="{t['bg_raised']}"/>
+  <line x1="0" y1="30" x2="{inner_w}" y2="30" stroke="{t['line']}" stroke-width="1"/>
+  <text x="20" y="19" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="{t['ink_strong']}">SEC.04 // ARCHITECTURE PRINCIPLES</text>
+  <text x="{inner_w - 20}" y="19" text-anchor="end" font-family="{FONT_MONO}" font-size="9" letter-spacing="0.8" fill="{t['faint']}">ENGINEERING ETHOS</text>
+
+  {"".join(cells)}
+
+  <rect x="{ruler_x_left}" y="1" width="51" height="{h - 2}" fill="{t['bg_raised']}"/>
+  {ruler_vertical(w - 1, 1, h - 1, t, active_pct=80)}
 </svg>"""
 
 
@@ -653,13 +831,21 @@ def main() -> int:
     for mode, theme in THEMES.items():
         for name, fn in [
             ("hero", make_hero),
+            ("overview", make_overview),
             ("metrics", make_metrics),
+            ("projects-header", make_projects_header),
             ("stack", make_stack),
+            ("principles", make_principles),
             ("footer", make_footer),
         ]:
             path = os.path.join(OUT_DIR, f"{name}-{mode}.svg")
             with open(path, "w", encoding="utf-8") as f:
                 f.write(fn(mode, theme, stats))
+            print(f"Wrote {path} ({os.path.getsize(path)} bytes)")
+        for slug, idx, pname, pdesc, pstack in FEATURED_PROJECTS:
+            path = os.path.join(OUT_DIR, f"{slug}-{mode}.svg")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(make_project_card(mode, theme, idx, pname, pdesc, pstack))
             print(f"Wrote {path} ({os.path.getsize(path)} bytes)")
 
     print(
